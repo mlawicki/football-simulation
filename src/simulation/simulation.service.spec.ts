@@ -64,12 +64,27 @@ it('should broadcast updates', () => {
 
   const service = new SimulationService(gatewayMock);
 
-  service.start('Katar 2023');
+  service.start('UEFA 2023');
 
   jest.advanceTimersByTime(1000);
 
   expect(gatewayMock.broadcast).toHaveBeenCalled();
 
 
+});
+it('finish should do nothing if not running', () => {
+  const gatewayMock = { broadcast: jest.fn() } as any;
+  const service = new SimulationService(gatewayMock);
+
+  service.finish();
+
+  expect(service.getState().status).toBe('IDLE');
+});
+
+it('getState should return state', () => {
+  const gatewayMock = { broadcast: jest.fn() } as any;
+  const service = new SimulationService(gatewayMock);
+
+  expect(service.getState()).toBeDefined();
 });
 })
