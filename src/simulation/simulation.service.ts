@@ -18,25 +18,31 @@ export class SimulationService {
   }
 
   start(name: string) {
-    const now = Date.now();
+  const now = Date.now();
 
-    if (now - this.lastStart < 5000)
-      throw new Error('Start cooldown 5s');
-
-    this.lastStart = now;
-
-    this.reset();
-    this.state.name = name;
-    this.state.status = SimulationStatus.RUNNING;
-
-    this.engine = new SimulationEngine(
-      this.state,
-      (state) => this.gateway.broadcast(state),
-      () => this.finish(),
-    );
-
-    this.engine.start();
+  if (now - this.lastStart < 5000) {
+    throw new Error('Start cooldown 5s');
   }
+
+  this.lastStart = now;
+  this.startInternal(name);
+}
+
+private startInternal(name: string) {
+  this.reset();
+  this.state.name = name;
+  this.state.status = SimulationStatus.RUNNING;
+
+  this.engine = new SimulationEngine(
+    this.state,
+    (state) => this.gateway.broadcast(state),
+    () => this.finish(),
+  );
+
+  this.engine.start();
+}
+
+
 
   finish() {
     if (this.state.status !== SimulationStatus.RUNNING)
@@ -73,4 +79,8 @@ export class SimulationService {
       away: { name: b, goals: 0 },
     };
   }
+
+  restart() {
+  this.startInternal(this.state.name);
+}
 }

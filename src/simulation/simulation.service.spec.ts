@@ -12,6 +12,11 @@ describe('SimulationService - start', () => {
     service = new SimulationService(gatewayMock);
   });
 
+  afterEach(() => {
+  jest.clearAllTimers();
+  jest.useRealTimers();
+});
+
   it('should start simulation', () => {
     service.start('UEFA 2023');
 
@@ -49,4 +54,22 @@ it('should finish simulation', () => {
 
   expect(service.getState().status).toBe('FINISHED');
 });
+
+it('should broadcast updates', () => {
+  jest.useFakeTimers();
+
+  const gatewayMock = {
+    broadcast: jest.fn(),
+  } as any;
+
+  const service = new SimulationService(gatewayMock);
+
+  service.start('Katar 2023');
+
+  jest.advanceTimersByTime(1000);
+
+  expect(gatewayMock.broadcast).toHaveBeenCalled();
+
+
 });
+})
