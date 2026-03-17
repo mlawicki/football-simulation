@@ -1,3 +1,7 @@
+import { Controller, Post, Get, Body } from '@nestjs/common';
+import { SimulationService } from './simulation.service';
+import { StartSimulationDto } from './dto/start-simulation.dto';
+
 @Controller('simulation')
 export class SimulationController {
   constructor(private service: SimulationService) {}

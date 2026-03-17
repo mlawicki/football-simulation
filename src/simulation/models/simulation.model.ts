@@ -1,3 +1,13 @@
+export interface Team {
+  name: string;
+  goals: number;
+}
+
+export interface Match {
+  home: Team;
+  away: Team;
+}
+
 export enum SimulationStatus {
   IDLE = 'IDLE',
   RUNNING = 'RUNNING',

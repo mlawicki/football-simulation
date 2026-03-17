@@ -1,3 +1,5 @@
+import { SimulationState } from './models/simulation.model';
+
 export class SimulationEngine {
   private interval?: NodeJS.Timeout;
   private seconds = 0;
